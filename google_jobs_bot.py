@@ -6,7 +6,8 @@ rotating through the searches in config.json. It keeps jobs that:
   - come from a company on your watchlist (if only_watchlist is true)
   - match your location, title and 1-3 years experience rules
   - you have not been sent before
-and emails you the new ones.
+and emails you the new ones, with links to the company's own careers site only
+(never LinkedIn, Naukri, Indeed or other job boards).
 
 Secrets needed (GitHub -> Settings -> Secrets and variables -> Actions):
   SERPAPI_KEY, EMAIL_ADDRESS, EMAIL_APP_PASSWORD, EMAIL_TO
@@ -61,6 +62,7 @@ def search_google_jobs(query):
     jobs = []
     for j in data.get("jobs_results", []):
         apply_links = [a.get("link") for a in j.get("apply_options", []) if a.get("link")]
+        company_url = pick_company_link(apply_links, j.get("company_name", ""))
         ext = j.get("detected_extensions") or {}
         jobs.append({
             "id": j.get("job_id") or f"{j.get('company_name')}|{j.get('title')}|{j.get('location')}",
@@ -70,9 +72,68 @@ def search_google_jobs(query):
             "via": j.get("via", ""),
             "posted": ext.get("posted_at", ""),
             "description": j.get("description", ""),
-            "url": apply_links[0] if apply_links else j.get("share_link", ""),
+            "url": company_url,            # empty if only job boards list it
         })
     return jobs
+
+
+# ---------------- company-site links ----------------
+# Job boards and aggregators. Links on these sites are never used.
+JOB_BOARDS = [
+    "linkedin.", "naukri.", "indeed.", "glassdoor.", "foundit.", "monsterindia.", "monster.",
+    "shine.com", "iimjobs.", "hirist.", "instahyre.", "apna.co", "workindia.", "timesjobs.",
+    "freshersworld.", "bayt.", "builtin.", "simplify.jobs", "ziprecruiter.", "jooble.", "talent.com",
+    "cutshort.", "wellfound.", "jobaaj.", "getmereferred.", "quintedge.", "mncjobsindia.", "careerjet.",
+    "jobrapido.", "adzuna.", "learn4good.", "expertini.", "tealhq.", "ambitionbox.", "hirect.", "unstop.",
+    "internshala.", "jobsora.", "whatjobs.", "jobted.", "recruit.net", "trabajo.", "jobleads.",
+    "themuse.", "dice.", "careerbuilder.", "salary.com", "jobs.anitab.org", "outforundergrad.",
+    "canarywharfian.", "efinancialcareers.", "michaelpage.", "randstad.", "adecco.", "hays.",
+    "qureos.", "mployee.", "catalitium.", "jobs.garp.org", "careers.acams.org", "resumegeni.",
+    "unojobs.", "drivecapital.", "jobs.accel.com", "jobs.managementconsulted.", "career.io",
+    "google.com/search", "jobgether.", "remotive.", "weworkremotely.", "levels.fyi", "hirelateral.",
+    "updazz.", "jobsearch.", "placementindia.", "firstnaukri.", "ycombinator.com/jobs",
+]
+# Applicant-tracking systems that companies use for their own careers pages.
+COMPANY_ATS = [
+    "myworkdayjobs.", "workday.", "successfactors.", "sapsf.", "greenhouse.io", "lever.co",
+    "smartrecruiters.", "recruitee.", "taleo.", "oraclecloud.", "icims.", "jobvite.", "eightfold.",
+    "phenompeople.", "avature.", "darwinbox.", "keka.", "zohorecruit.", "param.ai", "workable.",
+    "ashbyhq.", "bamboohr.", "breezy.hr", "personio.", "teamtailor.", "jazzhr.", "freshteam.",
+]
+
+
+def host_of(url):
+    try:
+        return urllib.parse.urlparse(url).netloc.lower().removeprefix("www.")
+    except ValueError:
+        return ""
+
+
+def is_job_board(url):
+    u = url.lower()
+    return any(b in u for b in JOB_BOARDS + CONFIG.get("extra_job_boards", []))
+
+
+def pick_company_link(links, company):
+    """Return the best link on the company's own site or its ATS, or '' if none."""
+    good = [l for l in links if not is_job_board(l)]
+    if not good:
+        return ""
+    words = [w for w in re.findall(r"[a-z0-9]+", company.lower())
+             if len(w) > 2 and w not in ("ltd", "limited", "inc", "india", "private", "pvt", "the", "and", "group")]
+    def score(l):
+        h = host_of(l)
+        s = 0
+        if any(w in h for w in words): s += 2          # e.g. careers.ey.com for "EY"
+        if "career" in h or "jobs" in h: s += 1
+        if any(a in l.lower() for a in COMPANY_ATS): s += 1
+        return s
+    return max(good, key=score)
+
+
+def careers_search_link(job):
+    q = f'{job["company"]} careers {job["title"]}'
+    return "https://www.google.com/search?" + urllib.parse.urlencode({"q": q})
 
 
 # ---------------- filters ----------------
@@ -119,6 +180,8 @@ def keep(job):
     job["watch"] = watchlist_name(job["company"])
     if CONFIG.get("only_watchlist", True) and not job["watch"]:
         return False
+    if not job["url"] and CONFIG.get("board_only_jobs", "list") == "skip":
+        return False                      # listed only on job boards and you chose to skip those
     return experience_ok(job)
 
 
@@ -130,11 +193,19 @@ def send_email(new_jobs, query, usage):
     if not sender or len(password) != 16:
         sys.exit("EMAIL_ADDRESS / EMAIL_APP_PASSWORD secrets are missing or wrong "
                  f"(password length {len(password)}, expected 16).")
+    direct = [j for j in new_jobs if j["url"]]
+    boards = [j for j in new_jobs if not j["url"]]
     lines = [f"{len(new_jobs)} new job(s) at your watchlist companies\n"]
-    for j in new_jobs:
-        star = "★ " if j.get("watch") else ""
-        lines.append(f"{star}{j['title']}\n  {j['company']} | {j['location']} | {j['posted']} | via {j['via']}"
-                     f"\n  {j['url']}\n")
+    if direct:
+        lines.append(f"APPLY ON THE COMPANY WEBSITE ({len(direct)})\n")
+        for j in direct:
+            lines.append(f"★ {j['title']}\n  {j['company']} | {j['location']} | {j['posted']}"
+                         f"\n  {j['url']}\n")
+    if boards:
+        lines.append(f"\nNO COMPANY LINK FOUND YET ({len(boards)}). Search the title on the company's careers page:\n")
+        for j in boards:
+            lines.append(f"- {j['title']}\n  {j['company']} | {j['location']} | {j['posted']}"
+                         f"\n  Find it: {careers_search_link(j)}\n")
     lines.append(f"\nSearch used: {query}\nSerpApi searches this month: {usage}/"
                  f"{CONFIG.get('monthly_search_limit', 240)}")
     msg = MIMEText("\n".join(lines))
@@ -188,7 +259,7 @@ def main():
     print(f"Search: {query}\nGoogle Jobs returned {len(jobs)}, kept {len(matched)}, new {len(new)}. "
           f"Searches this month: {state['searches_this_month']}/{limit}")
     for j in new:
-        print(f"  NEW: {j['title']} | {j['company']} | {j['location']} | {j['url']}")
+        print(f"  NEW: {j['title']} | {j['company']} | {j['location']} | {j['url'] or '(job boards only)'}")
 
     if new and not (first_run and CONFIG.get("skip_first_run", False)):
         send_email(new, query, state["searches_this_month"])

@@ -1,0 +1,815 @@
+{
+  "queries": [
+    "operational risk OR RCSA OR risk and control OR control testing analyst Gurugram",
+    "compliance analyst OR regulatory reporting OR KYC OR AML analyst Gurugram",
+    "FP&A OR financial analyst OR finance analyst OR treasury analyst Gurugram",
+    "internal audit OR internal controls OR SOX OR risk advisory analyst Gurugram"
+  ],
+  "only_watchlist": true,
+  "monthly_search_limit": 240,
+  "locations": [
+    "Gurugram",
+    "Gurgaon",
+    "Haryana",
+    "Delhi NCR",
+    "India"
+  ],
+  "exclude_words": [
+    "director",
+    "vice president",
+    "intern",
+    "software",
+    "engineer",
+    "developer",
+    "sales"
+  ],
+  "experience": {
+    "min": 1,
+    "max": 3,
+    "senior_title_words": [
+      "manager",
+      "lead ",
+      "team lead",
+      "principal",
+      "head ",
+      "head of",
+      "avp",
+      "assistant vice president"
+    ]
+  },
+  "watchlist": {
+    "American Express": [
+      "american express",
+      "amex"
+    ],
+    "Bank of America": [
+      "bank of america",
+      "bofa",
+      "ba continuum"
+    ],
+    "Barclays": [
+      "barclays"
+    ],
+    "NatWest Group": [
+      "natwest"
+    ],
+    "Citi": [
+      "citi",
+      "citibank",
+      "citigroup",
+      "citicorp"
+    ],
+    "Macquarie": [
+      "macquarie"
+    ],
+    "Mastercard": [
+      "mastercard"
+    ],
+    "JPMorgan Chase": [
+      "jpmorgan",
+      "jp morgan",
+      "j.p. morgan",
+      "jpmorganchase"
+    ],
+    "OakNorth Bank": [
+      "oaknorth"
+    ],
+    "Saxo Bank": [
+      "saxo"
+    ],
+    "Gemini": [
+      "gemini"
+    ],
+    "PayU": [
+      "payu"
+    ],
+    "FNZ": [
+      "fnz"
+    ],
+    "TMF Group": [
+      "tmf group",
+      "tmf services"
+    ],
+    "BlackRock": [
+      "blackrock"
+    ],
+    "Fidelity International": [
+      "fidelity international",
+      "fil india"
+    ],
+    "Ameriprise": [
+      "ameriprise"
+    ],
+    "Sun Life": [
+      "sun life"
+    ],
+    "Prudential Financial": [
+      "prudential financial",
+      "pfi innovation"
+    ],
+    "Aon": [
+      "aon"
+    ],
+    "Marsh McLennan": [
+      "marsh mclennan",
+      "marsh",
+      "mercer",
+      "oliver wyman",
+      "guy carpenter"
+    ],
+    "WTW": [
+      "wtw",
+      "willis towers watson"
+    ],
+    "Connor Clark & Lunn": [
+      "connor, clark",
+      "connor clark",
+      "cc&l"
+    ],
+    "Revantage (Blackstone)": [
+      "revantage",
+      "blackstone"
+    ],
+    "Amex GBT": [
+      "amex gbt",
+      "global business travel"
+    ],
+    "Aviva": [
+      "aviva"
+    ],
+    "S&P Global": [
+      "s&p global",
+      "s&p"
+    ],
+    "Moody's": [
+      "moody's",
+      "moodys"
+    ],
+    "ICRA": [
+      "icra"
+    ],
+    "CRISIL": [
+      "crisil"
+    ],
+    "Evalueserve": [
+      "evalueserve"
+    ],
+    "Acuity Knowledge Partners": [
+      "acuity knowledge",
+      "acuity"
+    ],
+    "GLG": [
+      "glg",
+      "gerson lehrman"
+    ],
+    "TresVista": [
+      "tresvista"
+    ],
+    "Graviton": [
+      "graviton"
+    ],
+    "Tower Research": [
+      "tower research"
+    ],
+    "Quadeye": [
+      "quadeye"
+    ],
+    "Deloitte": [
+      "deloitte"
+    ],
+    "EY": [
+      "ey",
+      "ernst & young",
+      "ernst and young",
+      "ey gds",
+      "ey global delivery"
+    ],
+    "KPMG": [
+      "kpmg"
+    ],
+    "PwC": [
+      "pwc",
+      "pricewaterhousecoopers"
+    ],
+    "Grant Thornton Bharat": [
+      "grant thornton"
+    ],
+    "Protiviti": [
+      "protiviti"
+    ],
+    "McKinsey": [
+      "mckinsey"
+    ],
+    "BCG": [
+      "bcg",
+      "boston consulting group"
+    ],
+    "Bain": [
+      "bain & company",
+      "bain and company",
+      "bain"
+    ],
+    "Accenture": [
+      "accenture"
+    ],
+    "Genpact": [
+      "genpact"
+    ],
+    "EXL": [
+      "exl",
+      "exlservice"
+    ],
+    "WNS": [
+      "wns"
+    ],
+    "Guidehouse": [
+      "guidehouse"
+    ],
+    "AML RightSource": [
+      "aml rightsource",
+      "aml right source"
+    ],
+    "SBI Card": [
+      "sbi card",
+      "sbi cards"
+    ],
+    "Canara HSBC Life": [
+      "canara hsbc"
+    ],
+    "Axis Max Life": [
+      "axis max life",
+      "max life"
+    ],
+    "IFFCO Tokio": [
+      "iffco tokio",
+      "iffco-tokio"
+    ],
+    "Care Health": [
+      "care health"
+    ],
+    "Satin Creditcare": [
+      "satin creditcare",
+      "satin finserv"
+    ],
+    "Fusion Finance": [
+      "fusion finance",
+      "fusion micro finance"
+    ],
+    "Sammaan Capital": [
+      "sammaan capital",
+      "indiabulls housing"
+    ],
+    "Policybazaar": [
+      "policybazaar",
+      "pb fintech",
+      "pb partners"
+    ],
+    "Paisabazaar": [
+      "paisabazaar"
+    ],
+    "MobiKwik": [
+      "mobikwik",
+      "one mobikwik"
+    ],
+    "InsuranceDekho": [
+      "insurancedekho",
+      "insurance dekho"
+    ],
+    "RenewBuy": [
+      "renewbuy"
+    ],
+    "Freecharge": [
+      "freecharge"
+    ],
+    "Pine Labs": [
+      "pine labs"
+    ],
+    "OfBusiness / Oxyzo": [
+      "ofbusiness",
+      "oxyzo"
+    ],
+    "Chqbook": [
+      "chqbook"
+    ],
+    "Yabx": [
+      "yabx"
+    ],
+    "Toffee Insurance": [
+      "toffee insurance"
+    ],
+    "Uber": [
+      "uber"
+    ],
+    "Amazon": [
+      "amazon"
+    ],
+    "Walmart Global Tech": [
+      "walmart"
+    ],
+    "Brown-Forman": [
+      "brown-forman",
+      "brown forman"
+    ],
+    "BT Group": [
+      "bt group",
+      "british telecom"
+    ],
+    "Gartner": [
+      "gartner"
+    ],
+    "HSBC": [
+      "hsbc"
+    ],
+    "Standard Chartered": [
+      "standard chartered"
+    ],
+    "State Street": [
+      "state street"
+    ],
+    "Northern Trust": [
+      "northern trust"
+    ],
+    "Visa": [
+      "visa inc",
+      "visa"
+    ],
+    "TransUnion": [
+      "transunion",
+      "transunion cibil"
+    ],
+    "Experian": [
+      "experian"
+    ],
+    "FIS": [
+      "fis global",
+      "fidelity national information"
+    ],
+    "Fiserv": [
+      "fiserv"
+    ],
+    "PB Fintech": [
+      "pb healthcare"
+    ],
+    "Indus Towers": [
+      "indus towers"
+    ],
+    "IndusInd Bank": [
+      "indusind"
+    ],
+    "Axis Bank": [
+      "axis bank"
+    ],
+    "HDFC Bank": [
+      "hdfc bank"
+    ],
+    "ICICI Bank": [
+      "icici bank"
+    ],
+    "Kotak Mahindra": [
+      "kotak"
+    ],
+    "SBI": [
+      "state bank of india"
+    ],
+    "Bajaj Finance": [
+      "bajaj finance",
+      "bajaj finserv"
+    ],
+    "Paytm": [
+      "paytm",
+      "one97"
+    ],
+    "Goldman Sachs": [
+      "goldman sachs"
+    ],
+    "Morgan Stanley": [
+      "morgan stanley"
+    ],
+    "UBS": [
+      "ubs"
+    ],
+    "Franklin Templeton": [
+      "franklin templeton"
+    ],
+    "Citadel": [
+      "citadel"
+    ],
+    "BNY": [
+      "bny",
+      "bny mellon",
+      "bank of new york"
+    ],
+    "Deutsche Bank": [
+      "deutsche bank"
+    ],
+    "BNP Paribas": [
+      "bnp paribas"
+    ],
+    "Societe Generale": [
+      "societe generale",
+      "société générale"
+    ],
+    "Nomura": [
+      "nomura"
+    ],
+    "Rothschild & Co": [
+      "rothschild"
+    ],
+    "KKR": [
+      "kkr"
+    ],
+    "Bain Capital": [
+      "bain capital"
+    ],
+    "Advent International": [
+      "advent international"
+    ],
+    "Warburg Pincus": [
+      "warburg pincus"
+    ],
+    "KPMG Global Services": [
+      "kpmg global services"
+    ],
+    "Kearney": [
+      "kearney"
+    ],
+    "ZS Associates": [
+      "zs associates",
+      "zs"
+    ],
+    "Alvarez & Marsal": [
+      "alvarez & marsal",
+      "alvarez and marsal"
+    ],
+    "FTI Consulting": [
+      "fti consulting"
+    ],
+    "BDO": [
+      "bdo"
+    ],
+    "RSM": [
+      "rsm"
+    ],
+    "Roland Berger": [
+      "roland berger"
+    ],
+    "Kroll": [
+      "kroll"
+    ],
+    "Microsoft": [
+      "microsoft"
+    ],
+    "Google": [
+      "google"
+    ],
+    "IBM": [
+      "ibm"
+    ],
+    "Oracle": [
+      "oracle"
+    ],
+    "SAP": [
+      "sap",
+      "sap labs"
+    ],
+    "Salesforce": [
+      "salesforce"
+    ],
+    "Adobe": [
+      "adobe"
+    ],
+    "Dell Technologies": [
+      "dell"
+    ],
+    "Samsung": [
+      "samsung"
+    ],
+    "Cisco": [
+      "cisco"
+    ],
+    "Nokia": [
+      "nokia"
+    ],
+    "Ericsson": [
+      "ericsson"
+    ],
+    "Qualcomm": [
+      "qualcomm"
+    ],
+    "MongoDB": [
+      "mongodb"
+    ],
+    "ServiceNow": [
+      "servicenow"
+    ],
+    "Broadcom / VMware": [
+      "broadcom",
+      "vmware"
+    ],
+    "HPE": [
+      "hewlett packard enterprise",
+      "hpe"
+    ],
+    "HP Inc.": [
+      "hp inc",
+      "hp"
+    ],
+    "Intel": [
+      "intel"
+    ],
+    "TCS": [
+      "tata consultancy",
+      "tcs"
+    ],
+    "Infosys": [
+      "infosys"
+    ],
+    "Wipro": [
+      "wipro"
+    ],
+    "HCLTech": [
+      "hcltech",
+      "hcl technologies",
+      "hcl"
+    ],
+    "Cognizant": [
+      "cognizant"
+    ],
+    "Capgemini": [
+      "capgemini"
+    ],
+    "Tech Mahindra": [
+      "tech mahindra"
+    ],
+    "LTIMindtree": [
+      "ltimindtree"
+    ],
+    "Mphasis": [
+      "mphasis"
+    ],
+    "Persistent Systems": [
+      "persistent systems"
+    ],
+    "Coforge": [
+      "coforge"
+    ],
+    "Birlasoft": [
+      "birlasoft"
+    ],
+    "Hexaware": [
+      "hexaware"
+    ],
+    "Thoughtworks": [
+      "thoughtworks"
+    ],
+    "VVDN": [
+      "vvdn"
+    ],
+    "Amdocs": [
+      "amdocs"
+    ],
+    "Nagarro": [
+      "nagarro"
+    ],
+    "Publicis Sapient": [
+      "publicis sapient"
+    ],
+    "EPAM": [
+      "epam"
+    ],
+    "Flipkart": [
+      "flipkart"
+    ],
+    "Myntra": [
+      "myntra"
+    ],
+    "Meesho": [
+      "meesho"
+    ],
+    "Blinkit": [
+      "blinkit"
+    ],
+    "Zomato / Eternal": [
+      "zomato",
+      "eternal limited",
+      "eternal ltd"
+    ],
+    "Swiggy": [
+      "swiggy"
+    ],
+    "OYO": [
+      "oyo",
+      "oravel"
+    ],
+    "MakeMyTrip": [
+      "makemytrip"
+    ],
+    "Cars24": [
+      "cars24"
+    ],
+    "Spinny": [
+      "spinny"
+    ],
+    "Lenskart": [
+      "lenskart"
+    ],
+    "Urban Company": [
+      "urban company",
+      "urbanclap"
+    ],
+    "Delhivery": [
+      "delhivery"
+    ],
+    "Shiprocket": [
+      "shiprocket"
+    ],
+    "ixigo": [
+      "ixigo",
+      "le travenues"
+    ],
+    "Nykaa": [
+      "nykaa",
+      "fsn e-commerce"
+    ],
+    "Snapdeal": [
+      "snapdeal"
+    ],
+    "Quikr": [
+      "quikr"
+    ],
+    "Maruti Suzuki": [
+      "maruti"
+    ],
+    "Hero MotoCorp": [
+      "hero motocorp"
+    ],
+    "Hyundai": [
+      "hyundai"
+    ],
+    "BMW": [
+      "bmw"
+    ],
+    "Mercedes-Benz": [
+      "mercedes-benz",
+      "mercedes benz"
+    ],
+    "Toyota": [
+      "toyota"
+    ],
+    "Honda": [
+      "honda"
+    ],
+    "JBM Group": [
+      "jbm"
+    ],
+    "Uno Minda": [
+      "uno minda",
+      "minda"
+    ],
+    "Denso": [
+      "denso"
+    ],
+    "Bosch": [
+      "bosch"
+    ],
+    "Schneider Electric": [
+      "schneider electric"
+    ],
+    "Honeywell": [
+      "honeywell"
+    ],
+    "Siemens": [
+      "siemens"
+    ],
+    "Mitsubishi Electric": [
+      "mitsubishi electric"
+    ],
+    "AkzoNobel": [
+      "akzonobel",
+      "akzo nobel"
+    ],
+    "SRF": [
+      "srf limited",
+      "srf ltd"
+    ],
+    "DCM Shriram": [
+      "dcm shriram"
+    ],
+    "Apollo Tyres": [
+      "apollo tyres"
+    ],
+    "Panasonic": [
+      "panasonic"
+    ],
+    "Nestle": [
+      "nestle",
+      "nestlé"
+    ],
+    "PepsiCo": [
+      "pepsico"
+    ],
+    "Coca-Cola": [
+      "coca-cola",
+      "coca cola",
+      "hindustan coca"
+    ],
+    "P&G": [
+      "procter & gamble",
+      "procter and gamble",
+      "p&g"
+    ],
+    "Unilever": [
+      "unilever"
+    ],
+    "ITC": [
+      "itc limited",
+      "itc ltd",
+      "itc"
+    ],
+    "McCain": [
+      "mccain"
+    ],
+    "Reckitt": [
+      "reckitt"
+    ],
+    "Diageo": [
+      "diageo",
+      "united spirits"
+    ],
+    "Pernod Ricard": [
+      "pernod ricard"
+    ],
+    "Varun Beverages": [
+      "varun beverages"
+    ],
+    "Dabur": [
+      "dabur"
+    ],
+    "Jubilant FoodWorks": [
+      "jubilant foodworks"
+    ],
+    "Reliance Retail": [
+      "reliance retail"
+    ],
+    "Vishal Mega Mart": [
+      "vishal mega mart"
+    ],
+    "GMR Group": [
+      "gmr"
+    ],
+    "Air India": [
+      "air india"
+    ],
+    "Sun Pharma": [
+      "sun pharma"
+    ],
+    "Vodafone Idea": [
+      "vodafone idea"
+    ],
+    "Cipla": [
+      "cipla"
+    ],
+    "Max Healthcare": [
+      "max healthcare"
+    ],
+    "Medanta": [
+      "medanta",
+      "global health limited"
+    ],
+    "Dr Lal PathLabs": [
+      "lal pathlabs"
+    ],
+    "DLF": [
+      "dlf"
+    ],
+    "InterGlobe / IndiGo": [
+      "interglobe",
+      "indigo"
+    ],
+    "Bharti Airtel": [
+      "airtel"
+    ],
+    "Tata Communications": [
+      "tata communications"
+    ],
+    "JLL": [
+      "jll",
+      "jones lang lasalle"
+    ],
+    "Abbott": [
+      "abbott"
+    ],
+    "UnitedHealth Group": [
+      "unitedhealth",
+      "optum"
+    ],
+    "Brookfield": [
+      "brookfield"
+    ],
+    "Stryker": [
+      "stryker"
+    ]
+  },
+  "board_only_jobs": "list",
+  "extra_job_boards": []
+}
