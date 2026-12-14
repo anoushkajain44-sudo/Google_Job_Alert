@@ -62,7 +62,6 @@ def search_google_jobs(query):
     jobs = []
     for j in data.get("jobs_results", []):
         apply_links = [a.get("link") for a in j.get("apply_options", []) if a.get("link")]
-        company_url = pick_company_link(apply_links, j.get("company_name", ""))
         ext = j.get("detected_extensions") or {}
         jobs.append({
             "id": j.get("job_id") or f"{j.get('company_name')}|{j.get('title')}|{j.get('location')}",
@@ -72,7 +71,8 @@ def search_google_jobs(query):
             "via": j.get("via", ""),
             "posted": ext.get("posted_at", ""),
             "description": j.get("description", ""),
-            "url": company_url,            # empty if only job boards list it
+            "links": apply_links,
+            "url": "",                     # set later: company-website link only
         })
     return jobs
 
@@ -114,21 +114,40 @@ def is_job_board(url):
     return any(b in u for b in JOB_BOARDS + CONFIG.get("extra_job_boards", []))
 
 
-def pick_company_link(links, company):
-    """Return the best link on the company's own site or its ATS, or '' if none."""
-    good = [l for l in links if not is_job_board(l)]
+def tokens_for(watch_name):
+    """Name pieces that may appear in the company's own web address, e.g. 'bankofamerica', 'ey'."""
+    names = [watch_name] + CONFIG["watchlist"].get(watch_name, []) + \
+            CONFIG.get("company_domains", {}).get(watch_name, [])
+    out = set()
+    for n in names:
+        n = n.lower()
+        out.add(re.sub(r"[^a-z0-9]", "", n))                  # "bank of america" -> "bankofamerica"
+    return {t for t in out if t}
+
+
+def is_company_site(url, watch_name):
+    """True only if the link is on the company's own domain or on a careers system companies run themselves."""
+    u = url.lower()
+    if is_job_board(u):
+        return False
+    if any(a in u for a in COMPANY_ATS):
+        return True
+    labels = re.split(r"[.\-]", host_of(u))
+    for t in tokens_for(watch_name):
+        for lab in labels:
+            # exact part of the address ("careers.ey.com"), or a long name at the start/end ("mypepsico")
+            if lab == t or (len(t) >= 5 and (lab.startswith(t) or lab.endswith(t))):
+                return True
+    return False
+
+
+def pick_company_link(links, watch_name):
+    """Best link on the company's own site or its ATS, or '' if only job boards / unknown sites list it."""
+    good = [l for l in links if is_company_site(l, watch_name)]
     if not good:
         return ""
-    words = [w for w in re.findall(r"[a-z0-9]+", company.lower())
-             if len(w) > 2 and w not in ("ltd", "limited", "inc", "india", "private", "pvt", "the", "and", "group")]
-    def score(l):
-        h = host_of(l)
-        s = 0
-        if any(w in h for w in words): s += 2          # e.g. careers.ey.com for "EY"
-        if "career" in h or "jobs" in h: s += 1
-        if any(a in l.lower() for a in COMPANY_ATS): s += 1
-        return s
-    return max(good, key=score)
+    return max(good, key=lambda l: ("career" in l.lower() or "jobs" in l.lower(),
+                                    not any(a in l.lower() for a in COMPANY_ATS)))
 
 
 def careers_search_link(job):
@@ -180,6 +199,10 @@ def keep(job):
     job["watch"] = watchlist_name(job["company"])
     if CONFIG.get("only_watchlist", True) and not job["watch"]:
         return False
+    job["url"] = pick_company_link(job["links"], job["watch"] or job["company"])
+    if not job["url"]:
+        others = sorted({host_of(l) for l in job["links"]})
+        print(f"  no company link for {job['company']} - {job['title']}: only {', '.join(others) or 'no links'}")
     if not job["url"] and CONFIG.get("board_only_jobs", "list") == "skip":
         return False                      # listed only on job boards and you chose to skip those
     return experience_ok(job)
@@ -232,7 +255,12 @@ def send_email(new_jobs, query, usage):
 
 
 # ---------------- main ----------------
+BOT_VERSION = "v4 - company-website links only (allow-list)"
+
+
 def main():
+    print(f"Google Jobs bot {BOT_VERSION}. Watching {len(CONFIG['watchlist'])} companies, "
+          f"{len(CONFIG['queries'])} searches in rotation.")
     state = load_state()
     month = datetime.date.today().strftime("%Y-%m")
     if state.get("month") != month:

@@ -811,5 +811,226 @@
     ]
   },
   "board_only_jobs": "list",
-  "extra_job_boards": []
+  "extra_job_boards": [],
+  "company_domains": {
+    "American Express": [
+      "aexp",
+      "americanexpress"
+    ],
+    "Goldman Sachs": [
+      "gs"
+    ],
+    "JPMorgan Chase": [
+      "jpmorgan",
+      "jpmorganchase",
+      "jpmc"
+    ],
+    "Citi": [
+      "citi",
+      "citigroup"
+    ],
+    "Bank of America": [
+      "bankofamerica",
+      "bofa"
+    ],
+    "Morgan Stanley": [
+      "morganstanley",
+      "ms"
+    ],
+    "EY": [
+      "ey"
+    ],
+    "EY GDS": [
+      "ey"
+    ],
+    "PwC": [
+      "pwc"
+    ],
+    "KPMG": [
+      "kpmg"
+    ],
+    "Deloitte": [
+      "deloitte"
+    ],
+    "BNY": [
+      "bny"
+    ],
+    "Coca-Cola": [
+      "coca-colacompany",
+      "coke",
+      "cocacola"
+    ],
+    "PepsiCo": [
+      "pepsico",
+      "mypepsico"
+    ],
+    "P&G": [
+      "pg",
+      "pgcareers"
+    ],
+    "Zomato / Eternal": [
+      "eternal",
+      "zomato"
+    ],
+    "OYO": [
+      "oyo",
+      "oyorooms"
+    ],
+    "Hero MotoCorp": [
+      "heromotocorp"
+    ],
+    "Maruti Suzuki": [
+      "marutisuzuki",
+      "maruti"
+    ],
+    "Mercedes-Benz": [
+      "mercedes-benz",
+      "mercedesbenz"
+    ],
+    "HCLTech": [
+      "hcltech",
+      "hcl"
+    ],
+    "Tech Mahindra": [
+      "techmahindra"
+    ],
+    "TCS": [
+      "tcs"
+    ],
+    "Nestle": [
+      "nestle"
+    ],
+    "Fidelity International": [
+      "fil",
+      "fidelityinternational"
+    ],
+    "S&P Global": [
+      "spglobal"
+    ],
+    "Mastercard": [
+      "mastercard"
+    ],
+    "Moody's": [
+      "moodys"
+    ],
+    "Barclays": [
+      "barclays"
+    ],
+    "HSBC": [
+      "hsbc"
+    ],
+    "Accenture": [
+      "accenture"
+    ],
+    "Bain": [
+      "bain"
+    ],
+    "BCG": [
+      "bcg"
+    ],
+    "McKinsey": [
+      "mckinsey"
+    ],
+    "Amazon": [
+      "amazon"
+    ],
+    "Google": [
+      "google"
+    ],
+    "InterGlobe / IndiGo": [
+      "goindigo",
+      "interglobe"
+    ],
+    "Bharti Airtel": [
+      "airtel"
+    ],
+    "GMR Group": [
+      "gmrgroup",
+      "gmr"
+    ],
+    "Max Healthcare": [
+      "maxhealthcare"
+    ],
+    "Urban Company": [
+      "urbancompany"
+    ],
+    "Policybazaar": [
+      "policybazaar",
+      "pbfintech"
+    ],
+    "Standard Chartered": [
+      "sc",
+      "standardchartered"
+    ],
+    "Deutsche Bank": [
+      "db",
+      "deutschebank"
+    ],
+    "Societe Generale": [
+      "socgen",
+      "societegenerale"
+    ],
+    "State Street": [
+      "statestreet"
+    ],
+    "Northern Trust": [
+      "northerntrust"
+    ],
+    "Unilever": [
+      "unilever",
+      "hul"
+    ],
+    "Diageo": [
+      "diageo",
+      "diageoindia"
+    ],
+    "Reckitt": [
+      "reckitt"
+    ],
+    "Siemens": [
+      "siemens"
+    ],
+    "Samsung": [
+      "samsung"
+    ],
+    "Microsoft": [
+      "microsoft"
+    ],
+    "Kotak Mahindra": [
+      "kotak"
+    ],
+    "ICICI Bank": [
+      "icicibank",
+      "icicicareers"
+    ],
+    "HDFC Bank": [
+      "hdfcbank",
+      "hdfc"
+    ],
+    "Axis Bank": [
+      "axisbank"
+    ],
+    "Bajaj Finance": [
+      "bajajfinserv"
+    ],
+    "KKR": [
+      "kkr"
+    ],
+    "Blackstone": [
+      "blackstone"
+    ],
+    "BlackRock": [
+      "blackrock"
+    ],
+    "Genpact": [
+      "genpact"
+    ],
+    "EXL": [
+      "exlservice",
+      "exl"
+    ],
+    "WNS": [
+      "wns"
+    ]
+  }
 }
